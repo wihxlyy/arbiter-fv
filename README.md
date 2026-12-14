@@ -168,15 +168,17 @@ Not run in this round are `t2_A_self_equiv.tcl`, `t2_C_overconstrain.tcl` with O
 
 ## The flow as a protocol for an AI agent
 
-<img src="docs/agent_loop.png" alt="The verification flow used with an AI agent" width="760">
+<img src="docs/agent_compare.png" alt="One prompt against the flow used as a protocol" width="1000">
 
-Every step of the flow is one question. The question can be given to an AI agent as a prompt, together with the design and the results so far. The agent writes the properties and the scripts. The formal tool gives the status and the trace. If the result is not what the step expects, the trace goes back to the agent.
+Panel (a) shows the direct way. One prompt asks an AI agent to verify the design, and the answer is a list of proven properties. Four things cannot be seen in that answer. Each of them was met in this project, and each was found by one step of the flow. The two ways were not run side by side, so panel (a) is a list of risks and not a measured result.
+
+Panel (b) shows the flow of this project used as a protocol. Every step is one question. The question is given to the agent as a prompt, together with the design and the results so far. The agent writes the properties and the scripts. The formal tool gives the status and the trace. If the result is not what the step expects, the trace goes back to the agent.
 
 This project was done in this way. An AI agent wrote drafts of the properties, the scripts and the reference model. The scripts were run by hand in JasperGold and the results were given back to the agent. The loop was not automatic.
 
-The last column of the figure shows who judges each step. The tool judges five of the nine steps. In these steps the output of the agent is checked by the tool and is not taken on trust. The engineer judges the steps where the tool has no answer.
+Every step leaves evidence that can be read later, such as a cover table, a trace or a kill table. The last column of the table shows who judges each step. The tool judges five of the nine steps. In these steps the output of the agent is checked by the tool and is not taken on trust. The engineer judges the steps where the tool has no answer.
 
-Step 8 gives one example from this project. The first reference model from the agent was wrong. Random simulation did not show the error. JasperGold gave a counterexample of 2 cycles on the design with no injected bug. For this reason the baseline is checked before the mutants.
+Step 8 gives one example. The first reference model from the agent was wrong. Random simulation did not show the error. JasperGold gave a counterexample of 2 cycles on the design with no injected bug. For this reason the baseline is checked before the mutants.
 
 ## Sources
 
