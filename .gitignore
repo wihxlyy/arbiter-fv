@@ -22,3 +22,8 @@ sim/transcript
 *.swp
 *~
 .DS_Store
+
+# files left by a simulator crash or by xrun
+sim/*.err
+sim/xrun.*
+sim/*.log

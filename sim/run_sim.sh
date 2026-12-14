@@ -14,7 +14,8 @@
 #           the environment assumptions. Mutant 7 is the original design.
 #
 # The simulator is found automatically: xrun, irun, vcs, vsim or iverilog.
-# Set SIM to force one of them, for example   SIM=vcs bash run_sim.sh
+# vsim is ModelSim or Questa.
+# Set SIM to force one of them, for example   SIM=vsim bash run_sim.sh A
 # Set CYCLES to change the length of one run (default 200000).
 #
 # Output
@@ -95,6 +96,11 @@ run() {
             vvp -n "$WORK/tb_${FIX}_${MUT}.vvp" $args > "$log" 2>&1
             ;;
     esac
+    # ModelSim and Questa put "# " in front of every line that the design
+    # prints. Remove it so that all simulators give the same log format.
+    if [ "$SIM" = vsim ]; then
+        sed -i 's/^# \{0,1\}//' "$log"
+    fi
     if grep -q "^SUMMARY" "$log"; then
         grep "^SUMMARY" "$log" | sed "s/^SUMMARY/$name/" >> ../results/sim_summary.txt
         echo "  $name  $(grep '^SUMMARY' "$log" | sed 's/.*first_fail/first_fail/')"
@@ -104,7 +110,14 @@ run() {
     fi
 }
 
-: > ../results/sim_summary.txt
+# first line of the summary: which simulator produced the numbers
+case $SIM in
+    iverilog)  SIMVER=$(iverilog -V 2>/dev/null | head -1) ;;
+    xrun|irun) SIMVER=$($SIM -version 2>/dev/null | head -1) ;;
+    vsim)      SIMVER=$(vsim -version 2>/dev/null | head -1) ;;
+    *)         SIMVER=$SIM ;;
+esac
+echo "simulator: ${SIMVER:-$SIM}   cycles for each run: $CYCLES" > ../results/sim_summary.txt
 
 # ---------------------------------------------------------------- part A
 if [ "$PART" = ALL ] || [ "$PART" = A ]; then
