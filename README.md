@@ -166,8 +166,20 @@ Liveness of `req[i] |-> s_eventually gnt[i]` for each fairness level.
 
 Not run in this round are `t2_A_self_equiv.tcl`, `t2_C_overconstrain.tcl` with OVER 2, `t3_depth.tcl` with THR 8195, `t4_one_mutant.tcl`, `t5_extra_props.tcl` with FIX 0, and parts B and C of the simulation.
 
+## The flow as a protocol for an AI agent
+
+<img src="docs/agent_loop.png" alt="The verification flow used with an AI agent" width="760">
+
+Every step of the flow is one question. The question can be given to an AI agent as a prompt, together with the design and the results so far. The agent writes the properties and the scripts. The formal tool gives the status and the trace. If the result is not what the step expects, the trace goes back to the agent.
+
+This project was done in this way. An AI agent wrote drafts of the properties, the scripts and the reference model. The scripts were run by hand in JasperGold and the results were given back to the agent. The loop was not automatic.
+
+The last column of the figure shows who judges each step. The tool judges five of the nine steps. In these steps the output of the agent is checked by the tool and is not taken on trust. The engineer judges the steps where the tool has no answer.
+
+Step 8 gives one example from this project. The first reference model from the agent was wrong. Random simulation did not show the error. JasperGold gave a counterexample of 2 cycles on the design with no injected bug. For this reason the baseline is checked before the mutants.
+
 ## Sources
 
 The arbiter logic in `rtl/arb.sv` comes from an earlier arbiter design (`arb.v`). The original files of that design are not part of this repository.
 
-The origin of the earlier design, the sources of the properties and scripts, and the use of generative AI tools will be stated here and in the final report before submission.
+The use of an AI agent is described in the section above. The origin of the earlier design and the sources of the properties and scripts will be stated here and in the final report before submission.
