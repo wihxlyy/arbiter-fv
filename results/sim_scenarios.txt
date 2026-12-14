@@ -1,0 +1,216 @@
+arb_tb  FIX_RR=0  MUT=0  MODE=0  CYCLES=200000  SEED=1  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5707  first cycle 136
+  P8 stall on channel 0 blocks channel 3       hits 20  first cycle 3482
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              never
+     some grant seen                           hits 186650  first cycle 2
+arb_tb  FIX_RR=0  MUT=0  MODE=0  CYCLES=200000  SEED=2  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5675  first cycle 43
+  P8 stall on channel 0 blocks channel 3       hits 15  first cycle 10095
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              never
+     some grant seen                           hits 186713  first cycle 3
+arb_tb  FIX_RR=0  MUT=0  MODE=0  CYCLES=200000  SEED=3  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5645  first cycle 7
+  P8 stall on channel 0 blocks channel 3       hits 22  first cycle 4938
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              never
+     some grant seen                           hits 186929  first cycle 2
+arb_tb  FIX_RR=0  MUT=0  MODE=0  CYCLES=200000  SEED=4  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5718  first cycle 14
+  P8 stall on channel 0 blocks channel 3       hits 20  first cycle 835
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              never
+     some grant seen                           hits 186627  first cycle 3
+arb_tb  FIX_RR=0  MUT=0  MODE=0  CYCLES=200000  SEED=5  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5743  first cycle 11
+  P8 stall on channel 0 blocks channel 3       hits 18  first cycle 4932
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              never
+     some grant seen                           hits 186661  first cycle 5
+arb_tb  FIX_RR=0  MUT=0  MODE=1  CYCLES=200000  SEED=1  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 23  first cycle 16827
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5708  first cycle 3
+  P8 stall on channel 0 blocks channel 3       hits 13  first cycle 1766
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 2299  first cycle 3734
+     some grant seen                           hits 186750  first cycle 2
+arb_tb  FIX_RR=0  MUT=0  MODE=1  CYCLES=200000  SEED=2  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 10  first cycle 20437
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5734  first cycle 132
+  P8 stall on channel 0 blocks channel 3       hits 14  first cycle 8403
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 2116  first cycle 1277
+     some grant seen                           hits 186787  first cycle 4
+arb_tb  FIX_RR=0  MUT=0  MODE=1  CYCLES=200000  SEED=3  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 10  first cycle 28702
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5703  first cycle 30
+  P8 stall on channel 0 blocks channel 3       hits 17  first cycle 4143
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 1928  first cycle 1818
+     some grant seen                           hits 186635  first cycle 2
+arb_tb  FIX_RR=0  MUT=0  MODE=1  CYCLES=200000  SEED=4  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 14  first cycle 88788
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5715  first cycle 70
+  P8 stall on channel 0 blocks channel 3       hits 27  first cycle 3125
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 1816  first cycle 8480
+     some grant seen                           hits 186691  first cycle 3
+arb_tb  FIX_RR=0  MUT=0  MODE=1  CYCLES=200000  SEED=5  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 16  first cycle 73517
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5899  first cycle 7
+  P8 stall on channel 0 blocks channel 3       hits 17  first cycle 4316
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 2205  first cycle 3537
+     some grant seen                           hits 186788  first cycle 3
+arb_tb  FIX_RR=0  MUT=0  MODE=2  CYCLES=200000  SEED=1  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 532  first cycle 108
+  P4 timeout while counter is zero             hits 23765  first cycle 20
+  P6 channel 2 twice while channel 3 waits     hits 430  first cycle 960
+  P8 stall on channel 0 blocks channel 3       hits 19  first cycle 4891
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 26766  first cycle 20
+     some grant seen                           hits 154292  first cycle 3
+arb_tb  FIX_RR=0  MUT=0  MODE=2  CYCLES=200000  SEED=2  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 607  first cycle 315
+  P4 timeout while counter is zero             hits 23900  first cycle 34
+  P6 channel 2 twice while channel 3 waits     hits 418  first cycle 46
+  P8 stall on channel 0 blocks channel 3       hits 15  first cycle 1795
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 26994  first cycle 34
+     some grant seen                           hits 154201  first cycle 5
+arb_tb  FIX_RR=0  MUT=0  MODE=2  CYCLES=200000  SEED=3  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 608  first cycle 20
+  P4 timeout while counter is zero             hits 25137  first cycle 23
+  P6 channel 2 twice while channel 3 waits     hits 439  first cycle 88
+  P8 stall on channel 0 blocks channel 3       hits 19  first cycle 14750
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 27973  first cycle 23
+     some grant seen                           hits 154218  first cycle 3
+arb_tb  FIX_RR=0  MUT=0  MODE=2  CYCLES=200000  SEED=4  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 674  first cycle 833
+  P4 timeout while counter is zero             hits 25353  first cycle 110
+  P6 channel 2 twice while channel 3 waits     hits 422  first cycle 47
+  P8 stall on channel 0 blocks channel 3       hits 22  first cycle 2007
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 28264  first cycle 82
+     some grant seen                           hits 154210  first cycle 3
+arb_tb  FIX_RR=0  MUT=0  MODE=2  CYCLES=200000  SEED=5  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   hits 653  first cycle 876
+  P4 timeout while counter is zero             hits 24016  first cycle 124
+  P6 channel 2 twice while channel 3 waits     hits 411  first cycle 77
+  P8 stall on channel 0 blocks channel 3       hits 14  first cycle 2586
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 27192  first cycle 8
+     some grant seen                           hits 154525  first cycle 3
+arb_tb  FIX_RR=0  MUT=0  MODE=3  CYCLES=164  SEED=1  THR=64
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     never
+  P8 stall on channel 0 blocks channel 3       never
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 99  first cycle 66
+     some grant seen                           hits 163  first cycle 2
+arb_tb  FIX_RR=0  MUT=0  MODE=3  CYCLES=1100  SEED=1  THR=1000
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     never
+  P8 stall on channel 0 blocks channel 3       never
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 99  first cycle 1002
+     some grant seen                           hits 1099  first cycle 2
+arb_tb  FIX_RR=0  MUT=0  MODE=3  CYCLES=16483  SEED=1  THR=16383
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     never
+  P8 stall on channel 0 blocks channel 3       never
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              hits 99  first cycle 16385
+     some grant seen                           hits 16482  first cycle 2

@@ -1,0 +1,19 @@
+simulator: Model Technology ModelSim DE vsim 2024.2 Simulator 2024.05 May 20 2024   cycles for each run: 200000
+A_orig_mode0_seed1 FIX_RR=0 MUT=0 MODE=0 THR=16 SEED=1 CYCLES=200000 first_fail base=136 extra=10 ref=3
+A_orig_mode0_seed2 FIX_RR=0 MUT=0 MODE=0 THR=16 SEED=2 CYCLES=200000 first_fail base=43 extra=36 ref=36
+A_orig_mode0_seed3 FIX_RR=0 MUT=0 MODE=0 THR=16 SEED=3 CYCLES=200000 first_fail base=7 extra=27 ref=7
+A_orig_mode0_seed4 FIX_RR=0 MUT=0 MODE=0 THR=16 SEED=4 CYCLES=200000 first_fail base=14 extra=16 ref=14
+A_orig_mode0_seed5 FIX_RR=0 MUT=0 MODE=0 THR=16 SEED=5 CYCLES=200000 first_fail base=11 extra=16 ref=11
+A_orig_mode1_seed1 FIX_RR=0 MUT=0 MODE=1 THR=16 SEED=1 CYCLES=200000 first_fail base=3 extra=8 ref=3
+A_orig_mode1_seed2 FIX_RR=0 MUT=0 MODE=1 THR=16 SEED=2 CYCLES=200000 first_fail base=132 extra=7 ref=7
+A_orig_mode1_seed3 FIX_RR=0 MUT=0 MODE=1 THR=16 SEED=3 CYCLES=200000 first_fail base=30 extra=26 ref=26
+A_orig_mode1_seed4 FIX_RR=0 MUT=0 MODE=1 THR=16 SEED=4 CYCLES=200000 first_fail base=70 extra=10 ref=10
+A_orig_mode1_seed5 FIX_RR=0 MUT=0 MODE=1 THR=16 SEED=5 CYCLES=200000 first_fail base=7 extra=28 ref=7
+A_orig_mode2_seed1 FIX_RR=0 MUT=0 MODE=2 THR=16 SEED=1 CYCLES=200000 first_fail base=108 extra=374 ref=319
+A_orig_mode2_seed2 FIX_RR=0 MUT=0 MODE=2 THR=16 SEED=2 CYCLES=200000 first_fail base=46 extra=527 ref=46
+A_orig_mode2_seed3 FIX_RR=0 MUT=0 MODE=2 THR=16 SEED=3 CYCLES=200000 first_fail base=20 extra=353 ref=34
+A_orig_mode2_seed4 FIX_RR=0 MUT=0 MODE=2 THR=16 SEED=4 CYCLES=200000 first_fail base=47 extra=172 ref=47
+A_orig_mode2_seed5 FIX_RR=0 MUT=0 MODE=2 THR=16 SEED=5 CYCLES=200000 first_fail base=77 extra=118 ref=77
+A_orig_depth_thr64 FIX_RR=0 MUT=0 MODE=3 THR=64 SEED=1 CYCLES=164 first_fail base=0 extra=0 ref=0
+A_orig_depth_thr1000 FIX_RR=0 MUT=0 MODE=3 THR=1000 SEED=1 CYCLES=1100 first_fail base=0 extra=0 ref=0
+A_orig_depth_thr16383 FIX_RR=0 MUT=0 MODE=3 THR=16383 SEED=1 CYCLES=16483 first_fail base=0 extra=0 ref=0

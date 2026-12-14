@@ -1,0 +1,155 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: cadpc14.ee.columbia.edu
+    User Name: yl6339
+    Printed on: Sunday, Dec13, 2026 09:14:29 PM EST
+    Working Directory: /homes/user/stud/fall26/yl6339/arbiter_fv/jasper
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 8
+          assumptions     : 0                   
+           - approved     : 0                   
+           - temporary    : 0                   
+          assertions      : 3                   
+           - proven       : 2                   ( 66.7% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 1                   ( 33.3% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 5                   
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 5                   ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+---------------------------------------------------------------------------------------
+       Name                           |    Result    |  Engine  |  Bound  |  Time    
+---------------------------------------------------------------------------------------
+
+---[ <embedded> ]----------------------------------------------------------------------
+[1]   REFWRAPPER.a_ref_gnt                 proven          N      Infinite    0.486 s      
+[2]   REFWRAPPER.a_ref_timeout             cex             Hp            1    0.426 s      
+[3]   REFWRAPPER.a_ref_cntr                proven          Hp     Infinite    0.482 s      
+[4]   REFWRAPPER.c_ref_grant_ch2           covered         Hp            2    0.482 s      
+[5]   REFWRAPPER.c_ref_grant_ch3           covered         Hp            2    0.516 s      
+[6]   REFWRAPPER.c_ref_grant_ch4           covered         Hp            2    0.550 s      
+[7]   REFWRAPPER.c_ref_contend             covered         Hp            1    0.454 s      
+[8]   REFWRAPPER.c_ref_timeout             covered         N             3    0.000 s      
+
+==============================================================
+DETAILED RESULTS
+==============================================================
+
+---[ <embedded> ]--------------------------------------------------------------
+[1]
+    Name       : REFWRAPPER.a_ref_gnt
+    Expression : a_ref_gnt
+    Type       : assert
+    Location   : ../rtl/ref_wrapper.sv, 47
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.486 s
+    Engine     : N
+
+
+[2]
+    Name       : REFWRAPPER.a_ref_timeout
+    Expression : a_ref_timeout
+    Type       : assert
+    Location   : ../rtl/ref_wrapper.sv, 48
+
+    Result     : cex
+    Bound      : 1
+    Time       : 0.426 s
+    Engine     : Hp
+
+
+[3]
+    Name       : REFWRAPPER.a_ref_cntr
+    Expression : a_ref_cntr
+    Type       : assert
+    Location   : ../rtl/ref_wrapper.sv, 49
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.482 s
+    Engine     : Hp
+
+
+[4]
+    Name       : REFWRAPPER.c_ref_grant_ch2
+    Expression : c_ref_grant_ch2
+    Type       : cover
+    Location   : ../rtl/ref_wrapper.sv, 52
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.482 s
+    Engine     : Hp
+
+
+[5]
+    Name       : REFWRAPPER.c_ref_grant_ch3
+    Expression : c_ref_grant_ch3
+    Type       : cover
+    Location   : ../rtl/ref_wrapper.sv, 53
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.516 s
+    Engine     : Hp
+
+
+[6]
+    Name       : REFWRAPPER.c_ref_grant_ch4
+    Expression : c_ref_grant_ch4
+    Type       : cover
+    Location   : ../rtl/ref_wrapper.sv, 54
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.550 s
+    Engine     : Hp
+
+
+[7]
+    Name       : REFWRAPPER.c_ref_contend
+    Expression : c_ref_contend
+    Type       : cover
+    Location   : ../rtl/ref_wrapper.sv, 55
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.454 s
+    Engine     : Hp
+
+
+[8]
+    Name       : REFWRAPPER.c_ref_timeout
+    Expression : c_ref_timeout
+    Type       : cover
+    Location   : ../rtl/ref_wrapper.sv, 56
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.000 s
+    Engine     : N
+
+
+-------------------------------------------------------------------------------

@@ -1,0 +1,14 @@
+mode base
+MUT 1  KILLED by arb.sva.a_gnt_onehot0 arb.sva.a_cntr_inc_on_gnt4 arb.sva.a_cntr_saturates
+MUT 2  KILLED by arb.sva.a_pri0
+MUT 3  KILLED by arb.sva.a_clear_resets_state
+MUT 4  KILLED by arb.sva.a_cntr_hold
+MUT 5  KILLED by arb.sva.a_cntr_le_thresh arb.sva.a_cntr_saturates
+MUT 6  KILLED by arb.sva.a_clear_resets_state arb.sva.a_rr_onehot
+MUT 7  KILLED by arb.sva.a_rr_ch3_after_ch2
+MUT 8  KILLED by arb.sva.a_no_gnt_after_stall
+MUT 9  SURVIVED
+MUT 10  SURVIVED
+MUT 11  SURVIVED
+MUT 12  SURVIVED
+MUT 13  SURVIVED

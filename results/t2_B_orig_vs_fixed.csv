@@ -1,0 +1,6 @@
+Task,Name,Result,Engine,Bound,Time,Note
+"<embedded>","TWOARBWRAPPER.a_eq_gnt","cex","N","3","0.180 s",""
+"<embedded>","TWOARBWRAPPER.a_eq_timeout","cex","N","4","0.000 s",""
+"<embedded>","TWOARBWRAPPER.a_eq_cntr","cex","N","4","0.000 s",""
+"<embedded>","TWOARBWRAPPER.c_some_grant","covered","N","2","0.180 s",""
+"<embedded>","TWOARBWRAPPER.c_rr_contend","covered","N","1","0.180 s",""

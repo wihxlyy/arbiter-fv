@@ -1,0 +1,7 @@
+Task,Name,Result,Engine,Bound,Time,Note
+"<embedded>","TWOARBWRAPPER.a_eq_gnt","proven","Hp","Infinite","0.130 s",""
+"<embedded>","TWOARBWRAPPER.a_eq_timeout","proven","Hp","Infinite","0.131 s",""
+"<embedded>","TWOARBWRAPPER.a_eq_cntr","proven","Hp","Infinite","0.131 s",""
+"<embedded>","TWOARBWRAPPER.c_some_grant","covered","Hp","2","0.112 s",""
+"<embedded>","TWOARBWRAPPER.c_rr_contend","unreachable","PRE","Infinite","0.000 s",""
+"<embedded>","TWOARBWRAPPER.over1.m_over_rr_onehot0","temporary","?","","0.000 s",""

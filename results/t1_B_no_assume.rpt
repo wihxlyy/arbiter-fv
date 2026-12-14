@@ -1,0 +1,610 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: cadpc14.ee.columbia.edu
+    User Name: yl6339
+    Printed on: Sunday, Dec13, 2026 08:37:49 PM EST
+    Working Directory: /homes/user/stud/fall26/yl6339/arbiter_fv/jasper
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 43
+          assumptions     : 0                   
+           - approved     : 0                   
+           - temporary    : 0                   
+          assertions      : 13                  
+           - proven       : 11                  ( 84.6% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 2                   ( 15.4% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 30                  
+           - unreachable  : 6                   ( 20.0% )
+           - covered      : 24                  ( 80.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+---------------------------------------------------------------------------------------------------------
+       Name                                             |    Result    |  Engine  |  Bound  |  Time    
+---------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]----------------------------------------------------------------------------------------
+[1]   arb.sva.c_gnt_none                                     covered         PRE           1    0.000 s      
+[2]   arb.sva.c_gnt_ch0                                      covered         N             2    0.000 s      
+[3]   arb.sva.c_gnt_ch1                                      covered         N             2    0.000 s      
+[4]   arb.sva.c_gnt_ch2                                      covered         N             2    0.000 s      
+[5]   arb.sva.c_gnt_ch3                                      covered         Hp            2    0.344 s      
+[6]   arb.sva.c_gnt_ch4                                      covered         Hp            2    0.385 s      
+[7]   arb.sva.c_gnt_00011                                    unreachable     Hp     Infinite    0.343 s      
+[8]   arb.sva.c_gnt_11111                                    unreachable     Hp     Infinite    0.343 s      
+[9]   arb.sva.c_gnt_multi_hot                                unreachable     Hp     Infinite    0.343 s      
+[10]  arb.sva.c_rr_001                                       covered         Hp            3    0.651 s      
+[11]  arb.sva.c_rr_010                                       covered         Hp            3    0.706 s      
+[12]  arb.sva.c_rr_100                                       covered         PRE           1    0.000 s      
+[13]  arb.sva.c_rr_000                                       unreachable     Hp     Infinite    0.343 s      
+[14]  arb.sva.c_rr_011                                       unreachable     Hp     Infinite    0.343 s      
+[15]  arb.sva.c_rr_not_onehot                                unreachable     Hp     Infinite    0.344 s      
+[16]  arb.sva.c_timeout                                      covered         Hp            1    0.004 s      
+[17]  arb.sva.c_cntr_gt_thresh                               covered         Hp            3    0.780 s      
+[18]  arb.sva.c_timeout_cntr_zero                            covered         Hp            1    0.004 s      
+[19]  arb.sva.c_ch2_twice_ch3_waiting                        covered         Hp            3    0.830 s      
+[20]  arb.sva.c_stall0_blocks_ch3                            covered         Hp            2    0.439 s      
+[21]  arb.sva.a_gnt_onehot0                                  proven          Hp     Infinite    0.344 s      
+[22]  arb.sva.a_pri0                                         proven          Hp     Infinite    0.344 s      
+[23]  arb.sva.a_pri0:precondition1                           covered         Hp            1    0.058 s      
+[24]  arb.sva.a_pri1                                         proven          Hp     Infinite    0.344 s      
+[25]  arb.sva.a_pri1:precondition1                           covered         Hp            1    0.115 s      
+[26]  arb.sva.a_no_gnt_after_stall                           proven          Hp     Infinite    0.344 s      
+[27]  arb.sva.a_no_gnt_after_stall:precondition1             covered         PRE           1    0.000 s      
+[28]  arb.sva.a_no_gnt_after_disable                         proven          Hp     Infinite    0.344 s      
+[29]  arb.sva.a_no_gnt_after_disable:precondition1           covered         PRE           1    0.000 s      
+[30]  arb.sva.a_clear_resets_state                           proven          Hp     Infinite    0.344 s      
+[31]  arb.sva.a_clear_resets_state:precondition1             covered         PRE           1    0.000 s      
+[32]  arb.sva.a_cntr_le_thresh                               cex             Hp            3    0.780 s      
+[33]  arb.sva.a_cntr_clr_on_gnt0                             proven          Hp     Infinite    0.344 s      
+[34]  arb.sva.a_cntr_clr_on_gnt0:precondition1               covered         N             2    0.000 s      
+[35]  arb.sva.a_cntr_inc_on_gnt4                             proven          Hp     Infinite    0.344 s      
+[36]  arb.sva.a_cntr_inc_on_gnt4:precondition1               covered         Hp            2    0.520 s      
+[37]  arb.sva.a_cntr_saturates                               proven          Hp     Infinite    0.344 s      
+[38]  arb.sva.a_cntr_saturates:precondition1                 covered         Hp            2    0.600 s      
+[39]  arb.sva.a_cntr_hold                                    proven          Hp     Infinite    0.344 s      
+[40]  arb.sva.a_cntr_hold:precondition1                      covered         PRE           1    0.000 s      
+[41]  arb.sva.a_rr_onehot                                    proven          Hp     Infinite    0.344 s      
+[42]  arb.sva.a_rr_ch3_after_ch2                             cex             Hp            3    0.830 s      
+[43]  arb.sva.a_rr_ch3_after_ch2:precondition1               covered         N             2    0.000 s      
+
+==============================================================
+DETAILED RESULTS
+==============================================================
+
+---[ <embedded> ]--------------------------------------------------------------
+[1]
+    Name       : arb.sva.c_gnt_none
+    Expression : sva.c_gnt_none
+    Type       : cover
+    Location   : ../rtl/arb.sv, 259
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[2]
+    Name       : arb.sva.c_gnt_ch0
+    Expression : sva.c_gnt_ch0
+    Type       : cover
+    Location   : ../rtl/arb.sv, 260
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.000 s
+    Engine     : N
+
+
+[3]
+    Name       : arb.sva.c_gnt_ch1
+    Expression : sva.c_gnt_ch1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 261
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.000 s
+    Engine     : N
+
+
+[4]
+    Name       : arb.sva.c_gnt_ch2
+    Expression : sva.c_gnt_ch2
+    Type       : cover
+    Location   : ../rtl/arb.sv, 262
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.000 s
+    Engine     : N
+
+
+[5]
+    Name       : arb.sva.c_gnt_ch3
+    Expression : sva.c_gnt_ch3
+    Type       : cover
+    Location   : ../rtl/arb.sv, 263
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[6]
+    Name       : arb.sva.c_gnt_ch4
+    Expression : sva.c_gnt_ch4
+    Type       : cover
+    Location   : ../rtl/arb.sv, 264
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.385 s
+    Engine     : Hp
+
+
+[7]
+    Name       : arb.sva.c_gnt_00011
+    Expression : sva.c_gnt_00011
+    Type       : cover
+    Location   : ../rtl/arb.sv, 266
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.343 s
+    Engine     : Hp
+
+
+[8]
+    Name       : arb.sva.c_gnt_11111
+    Expression : sva.c_gnt_11111
+    Type       : cover
+    Location   : ../rtl/arb.sv, 267
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.343 s
+    Engine     : Hp
+
+
+[9]
+    Name       : arb.sva.c_gnt_multi_hot
+    Expression : sva.c_gnt_multi_hot
+    Type       : cover
+    Location   : ../rtl/arb.sv, 268
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.343 s
+    Engine     : Hp
+
+
+[10]
+    Name       : arb.sva.c_rr_001
+    Expression : sva.c_rr_001
+    Type       : cover
+    Location   : ../rtl/arb.sv, 271
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.651 s
+    Engine     : Hp
+
+
+[11]
+    Name       : arb.sva.c_rr_010
+    Expression : sva.c_rr_010
+    Type       : cover
+    Location   : ../rtl/arb.sv, 272
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.706 s
+    Engine     : Hp
+
+
+[12]
+    Name       : arb.sva.c_rr_100
+    Expression : sva.c_rr_100
+    Type       : cover
+    Location   : ../rtl/arb.sv, 273
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[13]
+    Name       : arb.sva.c_rr_000
+    Expression : sva.c_rr_000
+    Type       : cover
+    Location   : ../rtl/arb.sv, 274
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.343 s
+    Engine     : Hp
+
+
+[14]
+    Name       : arb.sva.c_rr_011
+    Expression : sva.c_rr_011
+    Type       : cover
+    Location   : ../rtl/arb.sv, 275
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.343 s
+    Engine     : Hp
+
+
+[15]
+    Name       : arb.sva.c_rr_not_onehot
+    Expression : sva.c_rr_not_onehot
+    Type       : cover
+    Location   : ../rtl/arb.sv, 276
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[16]
+    Name       : arb.sva.c_timeout
+    Expression : sva.c_timeout
+    Type       : cover
+    Location   : ../rtl/arb.sv, 279
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.004 s
+    Engine     : Hp
+
+
+[17]
+    Name       : arb.sva.c_cntr_gt_thresh
+    Expression : sva.c_cntr_gt_thresh
+    Type       : cover
+    Location   : ../rtl/arb.sv, 280
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.780 s
+    Engine     : Hp
+
+
+[18]
+    Name       : arb.sva.c_timeout_cntr_zero
+    Expression : sva.c_timeout_cntr_zero
+    Type       : cover
+    Location   : ../rtl/arb.sv, 281
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.004 s
+    Engine     : Hp
+
+
+[19]
+    Name       : arb.sva.c_ch2_twice_ch3_waiting
+    Expression : sva.c_ch2_twice_ch3_waiting
+    Type       : cover
+    Location   : ../rtl/arb.sv, 285
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.830 s
+    Engine     : Hp
+
+
+[20]
+    Name       : arb.sva.c_stall0_blocks_ch3
+    Expression : sva.c_stall0_blocks_ch3
+    Type       : cover
+    Location   : ../rtl/arb.sv, 289
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.439 s
+    Engine     : Hp
+
+
+[21]
+    Name       : arb.sva.a_gnt_onehot0
+    Expression : sva.a_gnt_onehot0
+    Type       : assert
+    Location   : ../rtl/arb.sv, 297
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[22]
+    Name       : arb.sva.a_pri0
+    Expression : sva.a_pri0
+    Type       : assert
+    Location   : ../rtl/arb.sv, 300
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[23]
+    Name       : arb.sva.a_pri0:precondition1
+    Expression : sva.a_pri0_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 300
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.058 s
+    Engine     : Hp
+
+
+[24]
+    Name       : arb.sva.a_pri1
+    Expression : sva.a_pri1
+    Type       : assert
+    Location   : ../rtl/arb.sv, 301
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[25]
+    Name       : arb.sva.a_pri1:precondition1
+    Expression : sva.a_pri1_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 301
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.115 s
+    Engine     : Hp
+
+
+[26]
+    Name       : arb.sva.a_no_gnt_after_stall
+    Expression : sva.a_no_gnt_after_stall
+    Type       : assert
+    Location   : ../rtl/arb.sv, 304
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[27]
+    Name       : arb.sva.a_no_gnt_after_stall:precondition1
+    Expression : sva.a_no_gnt_after_stall_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 304
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[28]
+    Name       : arb.sva.a_no_gnt_after_disable
+    Expression : sva.a_no_gnt_after_disable
+    Type       : assert
+    Location   : ../rtl/arb.sv, 305
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[29]
+    Name       : arb.sva.a_no_gnt_after_disable:precondition1
+    Expression : sva.a_no_gnt_after_disable_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 305
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[30]
+    Name       : arb.sva.a_clear_resets_state
+    Expression : sva.a_clear_resets_state
+    Type       : assert
+    Location   : ../rtl/arb.sv, 306
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[31]
+    Name       : arb.sva.a_clear_resets_state:precondition1
+    Expression : sva.a_clear_resets_state_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 306
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[32]
+    Name       : arb.sva.a_cntr_le_thresh
+    Expression : sva.a_cntr_le_thresh
+    Type       : assert
+    Location   : ../rtl/arb.sv, 311
+
+    Result     : cex
+    Bound      : 3
+    Time       : 0.780 s
+    Engine     : Hp
+
+
+[33]
+    Name       : arb.sva.a_cntr_clr_on_gnt0
+    Expression : sva.a_cntr_clr_on_gnt0
+    Type       : assert
+    Location   : ../rtl/arb.sv, 312
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[34]
+    Name       : arb.sva.a_cntr_clr_on_gnt0:precondition1
+    Expression : sva.a_cntr_clr_on_gnt0_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 312
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.000 s
+    Engine     : N
+
+
+[35]
+    Name       : arb.sva.a_cntr_inc_on_gnt4
+    Expression : sva.a_cntr_inc_on_gnt4
+    Type       : assert
+    Location   : ../rtl/arb.sv, 313
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[36]
+    Name       : arb.sva.a_cntr_inc_on_gnt4:precondition1
+    Expression : sva.a_cntr_inc_on_gnt4_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 313
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.520 s
+    Engine     : Hp
+
+
+[37]
+    Name       : arb.sva.a_cntr_saturates
+    Expression : sva.a_cntr_saturates
+    Type       : assert
+    Location   : ../rtl/arb.sv, 316
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[38]
+    Name       : arb.sva.a_cntr_saturates:precondition1
+    Expression : sva.a_cntr_saturates_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 316
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.600 s
+    Engine     : Hp
+
+
+[39]
+    Name       : arb.sva.a_cntr_hold
+    Expression : sva.a_cntr_hold
+    Type       : assert
+    Location   : ../rtl/arb.sv, 319
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[40]
+    Name       : arb.sva.a_cntr_hold:precondition1
+    Expression : sva.a_cntr_hold_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 319
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[41]
+    Name       : arb.sva.a_rr_onehot
+    Expression : sva.a_rr_onehot
+    Type       : assert
+    Location   : ../rtl/arb.sv, 323
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.344 s
+    Engine     : Hp
+
+
+[42]
+    Name       : arb.sva.a_rr_ch3_after_ch2
+    Expression : sva.a_rr_ch3_after_ch2
+    Type       : assert
+    Location   : ../rtl/arb.sv, 327
+
+    Result     : cex
+    Bound      : 3
+    Time       : 0.830 s
+    Engine     : Hp
+
+
+[43]
+    Name       : arb.sva.a_rr_ch3_after_ch2:precondition1
+    Expression : sva.a_rr_ch3_after_ch2_precondition1
+    Type       : cover
+    Location   : ../rtl/arb.sv, 327
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.000 s
+    Engine     : N
+
+
+-------------------------------------------------------------------------------

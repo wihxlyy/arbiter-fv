@@ -1,0 +1,9 @@
+Task,Name,Result,Engine,Bound,Time,Note
+"<embedded>","REFWRAPPER.a_ref_gnt","proven","N","Infinite","0.108 s",""
+"<embedded>","REFWRAPPER.a_ref_timeout","cex","Hp","3","0.395 s",""
+"<embedded>","REFWRAPPER.a_ref_cntr","cex","Hp","3","0.432 s",""
+"<embedded>","REFWRAPPER.c_ref_grant_ch2","covered","Hp","2","0.258 s",""
+"<embedded>","REFWRAPPER.c_ref_grant_ch3","covered","Hp","2","0.309 s",""
+"<embedded>","REFWRAPPER.c_ref_grant_ch4","covered","Hp","2","0.349 s",""
+"<embedded>","REFWRAPPER.c_ref_contend","covered","Hp","1","0.225 s",""
+"<embedded>","REFWRAPPER.c_ref_timeout","covered","Hp","3","0.468 s",""

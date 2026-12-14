@@ -1,0 +1,62 @@
+Reading pref.tcl
+
+2024.2
+
+vsim -c -quiet -lib lib_0_0 arb_tb "+MODE=0" "+SEED=4" "+THR=16" "+CYCLES=200000" -do "run -all; quit -f" 
+Start time: 21:25:07 on Dec 13,2026
+//  ModelSim DE 2024.2 May 20 2024 Linux 4.18.0-553.189.1.el8_10.x86_64
+//
+// Unpublished work. Copyright 2024 Siemens
+//
+// This material contains trade secrets or otherwise confidential information
+// owned by Siemens Industry Software Inc. or its affiliates (collectively,
+// "SISW"), or its licensors. Access to and use of this information is strictly
+// limited as set forth in the Customer's applicable agreements with SISW.
+//
+// This material may not be copied, distributed, or otherwise disclosed outside
+// of the Customer's facilities without the express written permission of SISW,
+// and may not be used in any way not expressly authorized by SISW.
+//
+run -all
+
+arb_tb  FIX_RR=0  MUT=0  MODE=0  CYCLES=200000  SEED=4  THR=16
+ Scenarios
+  P1 more than one grant                       never
+  P5 pointer not one-hot                       never
+  P4 counter above threshold                   never
+  P4 timeout while counter is zero             never
+  P6 channel 2 twice while channel 3 waits     hits 5718  first cycle 14
+  P8 stall on channel 0 blocks channel 3       hits 20  first cycle 835
+  P2 channel 0 not granted                     never
+     grant without request                     never
+     timeout seen                              never
+     some grant seen                           hits 186627  first cycle 3
+ Checks
+  a_gnt_onehot0                                pass
+  a_pri0                                       pass
+  a_pri1                                       pass
+  a_no_gnt_after_stall                         pass
+  a_no_gnt_after_disable                       pass
+  a_clear_resets_state                         pass
+  a_cntr_le_thresh                             pass
+  a_cntr_clr_on_gnt0                           pass
+  a_cntr_inc_on_gnt4                           pass
+  a_cntr_saturates                             pass
+  a_cntr_hold                                  pass
+  a_rr_onehot                                  pass
+  a_rr_ch3_after_ch2                           FAIL  hits 5746  first cycle 14
+  x a_gnt_implies_req                          pass
+  x a_rr_ch4_after_ch3                         FAIL  hits 5721  first cycle 16
+  x a_rr_ch2_after_ch4                         FAIL  hits 5481  first cycle 111
+  x a_timeout_def                              pass
+  ref gnt                                      FAIL  hits 31102  first cycle 14
+  ref timeout                                  pass
+  ref cntr                                     FAIL  hits 42735  first cycle 16
+SUMMARY FIX_RR=0 MUT=0 MODE=0 THR=16 SEED=4 CYCLES=200000 first_fail base=14 extra=16 ref=14
+
+** Note: $finish    : ../arb_tb.sv(391)
+   Time: 2000030 ns  Iteration: 1  Instance: /arb_tb
+End time: 21:25:08 on Dec 13,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0
+Support of the MGLS_LICENSE_FILE and LM_LICENSE_FILE licensing environment variables will be discontinued starting with the 2025.1 release. Please update to using the SALT_LICENSE_SERVER variable.
+Please contact Siemens EDA Customer Support (https://support.sw.siemens.com/) for assistance.
