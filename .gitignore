@@ -1,0 +1,24 @@
+# JasperGold project folders and logs
+jgproject*/
+jasper/jgproject*/
+*.jdb
+jg.log
+
+# simulator output
+sim/work_sim/
+sim/xcelium.d/
+sim/INCA_libs/
+sim/csrc/
+sim/simv*
+sim/*.key
+sim/*.history
+sim/*.vvp
+sim/transcript
+*.vcd
+*.fsdb
+*.shm/
+
+# editor and system files
+*.swp
+*~
+.DS_Store
