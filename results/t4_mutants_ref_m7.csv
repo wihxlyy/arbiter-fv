@@ -1,9 +1,0 @@
-Task,Name,Result,Engine,Bound,Time,Note
-"<embedded>","REFWRAPPER.a_ref_gnt","cex","N","3","0.000 s",""
-"<embedded>","REFWRAPPER.a_ref_timeout","cex","N","4","0.000 s",""
-"<embedded>","REFWRAPPER.a_ref_cntr","cex","N","4","0.000 s",""
-"<embedded>","REFWRAPPER.c_ref_grant_ch2","covered","Hp","2","0.167 s",""
-"<embedded>","REFWRAPPER.c_ref_grant_ch3","covered","Hp","2","0.192 s",""
-"<embedded>","REFWRAPPER.c_ref_grant_ch4","covered","Hp","2","0.229 s",""
-"<embedded>","REFWRAPPER.c_ref_contend","covered","Hp","1","0.138 s",""
-"<embedded>","REFWRAPPER.c_ref_timeout","covered","Hp","3","0.312 s",""

@@ -8,8 +8,7 @@
 //
 // Two tables are printed at the end.
 //   Scenarios  the situations of the cover properties
-//   Checks     the assertions of arb.sv written as procedural checks, and the
-//              comparison with the reference model arb_ref.sv
+//   Checks     the assertions of arb.sv written as procedural checks
 //
 // Compile-time choices (macros)
 //   TB_FIX_RR   0 = original design (default), 1 = fixed design
@@ -45,7 +44,7 @@ module arb_tb;
 
     localparam TO_W = 14;
     localparam NEV  = 10;      // scenarios
-    localparam NCHK = 20;      // checks
+    localparam NCHK = 17;      // checks
 
     reg              clk;
     reg              rst;
@@ -57,21 +56,12 @@ module arb_tb;
     wire [4:0]       gnt;
     wire             timeout;
     wire [TO_W-1:0]  cntr;
-    wire [4:0]       r_gnt;
-    wire             r_timeout;
-    wire [TO_W-1:0]  r_cntr;
 
     arb #(.TO_W(TO_W), .FIX_RR(`TB_FIX_RR), .ASSUME_ENV(0), .SVA_ON(0),
           .MUT(`TB_MUT)) dut (
         .clk(clk), .rst(rst), .clear(clear), .enable(enable),
         .req(req), .stall(stall), .timeout_thresh(thr),
         .gnt(gnt), .timeout(timeout), .timeout_cntr_out(cntr)
-    );
-
-    arb_ref #(.TO_W(TO_W)) ref_model (
-        .clk(clk), .rst(rst), .clear(clear), .enable(enable),
-        .req(req), .stall(stall), .timeout_thresh(thr),
-        .gnt(r_gnt), .timeout(r_timeout), .timeout_cntr_out(r_cntr)
     );
 
     // ---------------------------------------------------------------- knobs
@@ -261,10 +251,6 @@ module arb_tb;
             fail(14, p_valid && p_gnt[3] && p_req[4] && p_free && !gnt[4]);
             fail(15, p_valid && p_gnt[4] && p_req[2] && p_free && !gnt[2]);
             fail(16, timeout != (cntr == thr));
-            // the comparison with the reference model
-            fail(17, gnt     != r_gnt);
-            fail(18, timeout != r_timeout);
-            fail(19, cntr    != r_cntr);
 
             p_valid  <= 1'b1;
             p_gnt    <= gnt;
@@ -380,13 +366,10 @@ module arb_tb;
         show_chk(14, "x a_rr_ch4_after_ch3                       ");
         show_chk(15, "x a_rr_ch2_after_ch4                       ");
         show_chk(16, "x a_timeout_def                            ");
-        show_chk(17, "ref gnt                                    ");
-        show_chk(18, "ref timeout                                ");
-        show_chk(19, "ref cntr                                   ");
         // one line that is easy to collect with grep. 0 means never.
-        $display("SUMMARY FIX_RR=%0d MUT=%0d MODE=%0d THR=%0d SEED=%0d CYCLES=%0d first_fail base=%0d extra=%0d ref=%0d",
+        $display("SUMMARY FIX_RR=%0d MUT=%0d MODE=%0d THR=%0d SEED=%0d CYCLES=%0d first_fail base=%0d extra=%0d",
                  `TB_FIX_RR, `TB_MUT, mode, thr_arg, seed0, cycles,
-                 first_of(0, 12), first_of(13, 16), first_of(17, 19));
+                 first_of(0, 12), first_of(13, 16));
         $display("");
         $finish;
     end

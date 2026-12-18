@@ -20,15 +20,11 @@ for each run.
   t2_C_overconstrain_1    t2_C_overconstrain.tcl  original against fixed, OVER 1
   t3_live_fix<F>_fair<L>  t3_live_all.tcl         liveness, FIX <F> is 0 or 1, FAIR <L> is 0 to 4
   t3_live_all.txt         t3_live_all.tcl         one line for each FIX and FAIR
-  t4_mutants_base_m<N>    t4_mutants_base.tcl     mutant <N> is 1 to 13, the 13 first assertions
+  t4_mutants_base_m<N>    t4_mutants_base.tcl     mutant <N> is 1 to 13, the 13 assertions of step 2
   t4_mutants_base.txt     t4_mutants_base.tcl     one line for each mutant, KILLED or SURVIVED
   t4_mutants_extra_m<N>   t4_mutants_extra.tcl    mutant <N>, the extended assertion set
   t4_mutants_extra.txt    t4_mutants_extra.tcl    one line for each mutant, KILLED or SURVIVED
-  t4_mutants_ref_m<N>     t4_mutants_ref.tcl      mutant <N>, comparison with the reference model
-  t4_mutants_ref.txt      t4_mutants_ref.tcl      one line for each mutant, KILLED or SURVIVED
   t5_extra_props_fix1     t5_extra_props.tcl      fixed, the extended assertion set
-  t6_ref_equiv_fix0       t6_ref_equiv.tcl        original against the reference model
-  t6_ref_equiv_fix1       t6_ref_equiv.tcl        fixed against the reference model
 
 t3_live.tcl writes the same name t3_live_fix<F>_fair<L> for one choice of FIX
 and FAIR. In the mutant runs every bug is injected into the fixed design.
@@ -50,8 +46,9 @@ design.
 Mode 0 is the typical testbench. Mode 1 is mode 0 with a new threshold now and
 then. In mode 2 every input is random in every cycle. In mode 3 only channel 4
 requests. In sim_summary.txt, first_fail gives the first cycle with a failed
-check for the base checks, the extra checks and the comparison with the
-reference model. 0 means never.
+check for the base checks and the extra checks. 0 means never. The stored
+files also have a ref number and three ref lines. They come from an earlier
+version of the testbench and are not used.
 
 
 Names with no report here

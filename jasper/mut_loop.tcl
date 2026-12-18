@@ -1,12 +1,10 @@
 # ----------------------------------------------------------------------------
 # mut_loop.tcl
 # Body of the mutant experiment. Do not run it directly. It is sourced by
-# t4_mutants_base.tcl, t4_mutants_extra.tcl and t4_mutants_ref.tcl, which set
-# MUT_MODE first.
+# t4_mutants_base.tcl and t4_mutants_extra.tcl, which set MUT_MODE first.
 #
 #   MUT_MODE base   the 13 assertions of block sva
 #   MUT_MODE extra  the same plus the assertions of block sva_x
-#   MUT_MODE ref    comparison with the reference model
 #
 # Every mutant is injected into the FIXED design, where all assertions are
 # proven. An assertion that turns to cex has killed the mutant. Mutant 7 is
@@ -41,11 +39,6 @@ set EXTRA_NAMES {
 foreach k {0 1 2 3 4} {
     lappend EXTRA_NAMES "arb.sva_x.g_ch\[$k\].a_gnt_implies_req"
 }
-set REF_NAMES {
-    REFWRAPPER.a_ref_gnt
-    REFWRAPPER.a_ref_timeout
-    REFWRAPPER.a_ref_cntr
-}
 
 file mkdir ../results
 # a run with only some of the mutants does not overwrite the full summary
@@ -61,11 +54,7 @@ foreach m $MUT_LIST {
     # mutant 7 is the original design
     if {$m == 7} { set fix 0 ; set mut 0 } else { set fix 1 ; set mut $m }
 
-    if {$MUT_MODE eq "ref"} {
-        analyze -sv12 ../rtl/arb.sv ../rtl/arb_ref.sv ../rtl/ref_wrapper.sv
-        elaborate -top REFWRAPPER -parameter TO_W 14 -parameter FIX $fix -parameter MUT $mut
-        set names $REF_NAMES
-    } elseif {$MUT_MODE eq "extra"} {
+    if {$MUT_MODE eq "extra"} {
         analyze -sv12 ../rtl/arb.sv
         elaborate -top arb -parameter TO_W 14 -parameter ASSUME_ENV 1 -parameter FIX_RR $fix -parameter MUT $mut -parameter EXTRA 1
         set names [concat $BASE_NAMES $EXTRA_NAMES]

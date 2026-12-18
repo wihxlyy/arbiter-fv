@@ -28,7 +28,7 @@ cd "$(dirname "$0")"
 
 PART=${1:-ALL}
 CYCLES=${CYCLES:-200000}
-SRC="arb_tb.sv ../rtl/arb.sv ../rtl/arb_ref.sv"
+SRC="arb_tb.sv ../rtl/arb.sv"
 OUT=../results/sim
 WORK=work_sim
 mkdir -p "$OUT" "$WORK"
@@ -56,14 +56,14 @@ build() {
             ;;                       # compiled together with the run
         vcs)
             ( cd "$WORK" && vcs -sverilog -q $defs \
-                ../arb_tb.sv ../../rtl/arb.sv ../../rtl/arb_ref.sv \
+                ../arb_tb.sv ../../rtl/arb.sv \
                 -o simv_${FIX}_${MUT} > build_${FIX}_${MUT}.log 2>&1 ) \
                 || echo "run_sim.sh: build failed, see $WORK/build_${FIX}_${MUT}.log"
             ;;
         vsim)
             ( cd "$WORK" && rm -rf lib_${FIX}_${MUT} && vlib lib_${FIX}_${MUT} \
                 && vlog -sv -quiet -work lib_${FIX}_${MUT} $defs \
-                ../arb_tb.sv ../../rtl/arb.sv ../../rtl/arb_ref.sv \
+                ../arb_tb.sv ../../rtl/arb.sv \
                 > build_${FIX}_${MUT}.log 2>&1 ) \
                 || echo "run_sim.sh: build failed, see $WORK/build_${FIX}_${MUT}.log"
             ;;

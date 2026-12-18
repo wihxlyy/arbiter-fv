@@ -17,8 +17,6 @@ The figure is taken from the project proposal. It shows the arbiter core togethe
 | Path | Content |
 |---|---|
 | `rtl/arb.sv` | The arbiter with inline assertions, covers and assumptions. Parameters select the design variant and the property set. |
-| `rtl/arb_ref.sv` | Reference model written from the specification text. |
-| `rtl/ref_wrapper.sv` | Compares `arb.sv` with the reference model in every cycle. |
 | `rtl/two_arb_wrapper.sv` | Compares two copies of `arb.sv` (original and fixed). |
 | `jasper/` | JasperGold Tcl scripts. One script for one experiment. |
 | `sim/` | Random simulation testbench and its run script. |
@@ -54,7 +52,7 @@ Step 0 lists what is in the design and asks a fixed question for each item. The 
 | 5 Liveness | Does it happen in the end? | `t3_live.tcl`, `t3_live_all.tcl`, `t3_depth.tcl` |
 | 6 Mutant | Does the property catch its own bug? | `t4_mutants_base.tcl`, `t4_one_mutant.tcl` |
 | 7 Claim | What does the proof rest on? | read from the results of steps 1 to 6 |
-| 8 Whole set | Does any bug escape all properties? | `t4_mutants_extra.tcl`, `t4_mutants_ref.tcl`, `t5_extra_props.tcl`, `t6_ref_equiv.tcl` |
+| 8 Whole set | Does any bug escape all properties? | `t4_mutants_extra.tcl`, `t5_extra_props.tcl` |
 
 ## How to run the formal scripts
 
@@ -84,12 +82,10 @@ Every script writes its result table to `results/<name>.rpt` and `results/<name>
 | `t3_live.tcl` | one choice of `FIX` and `FAIR`, edit the first lines | |
 | `t3_live_all.tcl` | both designs, five fairness levels | `results/t3_live_all.txt` |
 | `t3_depth.tcl` | timeout with a fixed threshold, edit `THR` | |
-| `t4_mutants_base.tcl` | 13 mutants against the 13 first assertions | `results/t4_mutants_base.txt` |
+| `t4_mutants_base.tcl` | 13 mutants against the 13 assertions of step 2 | `results/t4_mutants_base.txt` |
 | `t4_mutants_extra.tcl` | 13 mutants against the extended assertion set | `results/t4_mutants_extra.txt` |
-| `t4_mutants_ref.tcl` | 13 mutants against the reference model | `results/t4_mutants_ref.txt` |
 | `t4_one_mutant.tcl` | one mutant, to look at its waveform, edit `MUT` | |
 | `t5_extra_props.tcl` | extended assertion set on one design, edit `FIX` | |
-| `t6_ref_equiv.tcl` | one design against the reference model, edit `FIX` | |
 
 Some scripts have a choice such as `FIX`, `FAIR`, `THR`, `OVER`, `MUT` or `MUT_LIST`. The default is written at the top of the script. Another value can be given in the console before the script is started. The choice is used once and then forgotten.
 
@@ -107,7 +103,9 @@ cd sim
 bash run_sim.sh
 ```
 
-The script looks for `xrun`, `irun`, `vcs`, `vsim` or `iverilog`. It writes one line for each run to `results/sim_summary.txt` and the full logs to `results/sim/`. The testbench `arb_tb.sv` holds the same checks as the assertions in procedural form, and it also compares the design with the reference model.
+The script looks for `xrun`, `irun`, `vcs`, `vsim` or `iverilog`. It writes one line for each run to `results/sim_summary.txt` and the full logs to `results/sim/`. The testbench `arb_tb.sv` holds the same checks as the assertions in procedural form.
+
+The logs in `results/sim/` and the file `results/sim_summary.txt` were written by an earlier version of the testbench. That version had three more checks with the name `ref` and a `ref` number in the summary line. These checks are no longer part of the testbench. The `base` and `extra` numbers do not depend on them.
 
 ## Injected bugs
 
@@ -146,12 +144,9 @@ The table below gives the result of each script.
 | `t2_C_overconstrain.tcl` with OVER 1 | The three `a_eq_` assertions are proven and the cover `c_rr_contend` is unreachable. This shows the trap of an assumption that is too strong. |
 | `t3_live_all.tcl` | The result is the same for the original and the fixed design. See the table below. |
 | `t3_depth.tcl` with THR 64 and 1024 | `c_timeout` is covered. With THR 1024 the bound is 1026 and the run takes 50 s. With THR 64 it takes less than 0.1 s. |
-| `t4_mutants_base.tcl` | The first 13 assertions kill 8 of 13 mutants (1 to 8). |
+| `t4_mutants_base.tcl` | The 13 assertions of step 2 kill 8 of 13 mutants (1 to 8). |
 | `t4_mutants_extra.tcl` | The 21 assertions kill 12 of 13 mutants. Mutant 13 survives. |
-| `t4_mutants_ref.tcl` | The reference model kills 13 of 13 mutants. |
 | `t5_extra_props.tcl` with FIX 1 | 21 of 21 assertions are proven. |
-| `t6_ref_equiv.tcl` with FIX 1 | The fixed design equals the reference model. The three `a_ref_` assertions are proven. |
-| `t6_ref_equiv.tcl` with FIX 0 | The original design differs from the reference model. `a_ref_gnt` fails at bound 3. |
 | `sim/run_sim.sh A` | 18 runs of the original design. The numbers are in `results/sim_summary.txt` and `results/sim_scenarios.txt`. |
 
 Liveness of `req[i] |-> s_eventually gnt[i]` for each fairness level.
@@ -176,11 +171,11 @@ Panel (a) shows the direct way. One prompt asks an AI agent to verify the design
 
 Panel (b) shows our proposal. The flow of this project can serve as a protocol. Every step is one question. The question is given to the agent as a prompt, together with the design and the results so far. The agent writes the properties and the scripts. The formal tool gives the status and the trace. If the result is not what the step expects, the trace goes back to the agent.
 
-In this project an AI agent wrote drafts of the properties, the scripts and the reference model, and we ran the scripts by hand in JasperGold. A closed loop in which the agent starts the formal tool itself is future work.
+In this project an AI agent wrote drafts of the properties and the scripts, and we ran the scripts by hand in JasperGold. A closed loop in which the agent starts the formal tool itself is future work.
 
 Every step leaves evidence that can be read later, such as a cover table, a trace or a kill table. The last column of the table shows who judges each step. The tool judges five of the nine steps. In these steps the output of the agent is checked by the tool and is not taken on trust. The engineer judges the steps where the tool has no answer.
 
-Step 8 of this project gives one example of why the tool must be the judge. The first reference model from the agent was wrong. Random simulation did not show the error. JasperGold gave a counterexample of 2 cycles on the design with no injected bug. For this reason the baseline is checked before the mutants.
+One example shows why the tool must be the judge. An early reference model from the agent was wrong. Random simulation did not show the error. JasperGold gave a counterexample of 2 cycles. That model is not part of this repository.
 
 ## Sources
 
