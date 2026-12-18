@@ -214,6 +214,8 @@ Liveness of `req[i] |-> s_eventually gnt[i]` for each fairness level.
 
 Not run in this round are `t2_A_self_equiv.tcl`, `t2_C_overconstrain.tcl` with OVER 2, `t3_depth.tcl` with THR 8195, `t4_one_mutant.tcl`, `t5_extra_props.tcl` with FIX 0, and parts B and C of the simulation.
 
+In a second run on 2026-12-18, `t3_depth.tcl` with THR 64 found the shortest trace of `c_timeout`, which has 66 cycles. `t4_one_mutant.tcl` was run for mutants 3 to 6 and gives the same failing assertions and bounds as `t4_mutants_base.tcl`. These reports are in `results/` too.
+
 ## An idea from this project, the flow as a protocol for an AI agent
 
 <img src="docs/agent_compare.png" alt="One prompt against the flow used as a protocol" width="1000">
