@@ -131,7 +131,7 @@ The logs in `results/sim/` and the file `results/sim_summary.txt` were written b
 
 <img src="docs/property_results.png" alt="Result of each property in each step" width="1000">
 
-Each row is one property and each column is one step of the flow. P7 is the equivalence check of the original and the fixed design. It is step 4 of P6 and has no row of its own.
+Each row is one property and each column is one step of the flow. P7 is the equivalence check of the original and the fixed design. It is step 4 of P6, and its own row shows what that check gave.
 
 The formal scripts were run on 2026-12-13 with JasperGold 2024.06p002. The simulation was run with ModelSim DE 2024.2. The reports are in `results/`.
 
