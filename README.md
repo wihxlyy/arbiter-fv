@@ -56,6 +56,57 @@ Step 0 lists what is in the design and asks a fixed question for each item. The 
 | 7 Claim | What does the proof rest on? | read from the results of steps 1 to 6 |
 | 8 Whole set | Does any bug escape all properties? | `t4_mutants_extra.tcl`, `t5_extra_props.tcl` |
 
+## Reproduce the results of the report
+
+This section gives the runs of the report in order. The tools are Cadence JasperGold 2024.06 (FPV app), ModelSim DE 2024.2 and bash.
+
+The scripts write into `results/` and replace the files that are stored there. After a run, `git diff results` shows what changed. Times and dates in the files will differ.
+
+### Formal runs
+
+Open JasperGold once in the `jasper` folder.
+
+```
+cd jasper
+jg -fpv
+```
+
+Then type the lines of the table in the console, one row after the other. This is how we ran them. Each script clears the session first, so the order is free.
+
+| Run | Type in the console | Expected result | Where in the report |
+|---|---|---|---|
+| 1 | `source t1_B_no_assume.tcl` | 43 properties. 11 of 13 assertions are proven. `a_cntr_le_thresh` and `a_rr_ch3_after_ch2` fail at bound 3. 24 of 30 covers are covered and 6 are unreachable. | steps 1 and 2 of P1 to P6 and P8 |
+| 2 | `source t1_E_with_assume.tcl` | 65 properties with 12 assumptions. `a_cntr_le_thresh` is proven. `a_rr_ch3_after_ch2` still fails at bound 3. | step 3 of P4 and P6 |
+| 3 | `source t1_I_fixed.tcl` | 13 of 13 assertions are proven. The cover `c_ch2_twice_ch3_waiting` is unreachable. | step 3 of P6 |
+| 4 | `source t2_B_orig_vs_fixed.tcl` | `a_eq_gnt` fails at bound 3. `a_eq_timeout` and `a_eq_cntr` fail at bound 4. | P7 |
+| 5 | `source t2_C_overconstrain.tcl` | The three `a_eq_` assertions are proven and the cover `c_rr_contend` is unreachable. | P7, the trap of a strong assumption |
+| 6 | `source t3_live_all.tcl` | The liveness table in Results below. It is written to `results/t3_live_all.txt`. | step 5 of P2 and P6 |
+| 7 | `set THR 64` and then `source t3_depth.tcl` | `c_timeout` is covered in less than 0.1 s. | step 5 of P4 |
+| 8 | `set THR 1024` and then `source t3_depth.tcl` | `c_timeout` is covered at bound 1026. The run takes about 50 s. | step 5 of P4 |
+| 9 | `source t4_mutants_base.tcl` | Mutants 1 to 8 are killed and mutants 9 to 13 survive. The lines are in `results/t4_mutants_base.txt`. | step 6 of every property, step 8 |
+| 10 | `source t4_mutants_extra.tcl` | Mutants 1 to 12 are killed and mutant 13 survives. The lines are in `results/t4_mutants_extra.txt`. | step 8 |
+| 11 | `source t5_extra_props.tcl` | 21 of 21 assertions are proven with 12 assumptions. | step 8 |
+
+Runs 7 and 8 have no report file in `results/`. We read their numbers from the screen.
+
+A script can also be started from the shell, for example `jg -fpv t1_B_no_assume.tcl -proj jgproject_t1_B`.
+
+### Simulation
+
+```
+cd sim
+SIM=vsim bash run_sim.sh A
+```
+
+Part A makes 18 runs of the original design with 200000 cycles each, seeds 1 to 5. `SIM=vsim` selects ModelSim. On our machine Xcelium 21.09 stopped with an internal error at time 0, so we did not use it.
+
+| What to look at | Expected result | File |
+|---|---|---|
+| P6, channel 2 twice while channel 3 waits | first seen after 3 to 136 cycles in modes 0 and 1 | `results/sim_scenarios.txt` |
+| P4, counter above threshold | never in mode 0, first seen after 16827 to 88788 cycles in mode 1 | `results/sim_scenarios.txt` |
+| first timeout in mode 3 | cycle 66, 1002 and 16385 for a threshold of 64, 1000 and 16383 | `results/sim_scenarios.txt` |
+| first failed check of each run | the `base` and `extra` numbers | `results/sim_summary.txt` |
+
 ## How to run the formal scripts
 
 Go to the `jasper` folder. Start one script like this.
@@ -181,6 +232,6 @@ One example shows why the tool must be the judge. An early reference model from 
 
 ## Sources
 
-The arbiter logic in `rtl/arb.sv` comes from an earlier arbiter design (`arb.v`). The original files of that design are not part of this repository.
+The arbiter logic in `rtl/arb.sv` comes from an earlier tape-out project of ours that was finished before this course (`arb.v`). The files of that project include an earlier set of properties and scripts for the same arbiter. They are not part of this repository. The inline properties, the Tcl scripts and the testbench in this repository were written during this course.
 
-The use of an AI agent is described in the section above. The origin of the earlier design and the sources of the properties and scripts will be stated here and in the final report before submission.
+An AI agent (Claude, by Anthropic) was used in this project. It wrote drafts of the properties, the Tcl scripts, the testbench and the figures, and it helped with the wording. All formal runs were done by us in JasperGold on the course machines. Every result in this file was read from a report file or a screen of the tool.
