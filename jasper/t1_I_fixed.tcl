@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------------
 # t1_I_fixed.tcl
-# Step 4. Fixed design with the environment assumptions.
+# Step 3. Fixed design with the environment assumptions.
 #
 # Run from this directory (jasper):
 #   jg -fpv t1_I_fixed.tcl -proj jgproject_t1_I_fixed
