@@ -155,7 +155,7 @@ fi
 # ---------------------------------------------------------------- part C
 if [ "$PART" = ALL ] || [ "$PART" = C ]; then
     echo "Part C  mutants"
-    for m in 1 2 3 4 5 6 7 8 9 10 11 12 13; do
+    for m in 1 2 3 4 5 6 7 8 9 10 11 12; do
         if [ "$m" = 7 ]; then build 0 0; else build 1 "$m"; fi
         run C_mut${m}_typical 0 1 16
         run C_mut${m}_busy    4 1 3

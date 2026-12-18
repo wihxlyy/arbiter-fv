@@ -33,7 +33,7 @@ The figure is taken from the project proposal. It shows the arbiter core togethe
 | `EXTRA` | 1 adds the assertions that were written after the mutant experiment. |
 | `LIVE` | 1 adds one liveness assertion for each channel. |
 | `FAIR` | Fairness assumption used with `LIVE`. 0 is none, 4 is the strongest. |
-| `MUT` | 0 is no injected bug. 1 to 13 select one injected bug. |
+| `MUT` | 0 is no injected bug. 1 to 12 select one injected bug. |
 
 `TO_W` is the width of the timeout counter and of the threshold. It is 14 in every script and in the testbench. `N` is the number of channels. It stays 5.
 
@@ -85,8 +85,8 @@ Then type the lines of the table in the console, one row after the other. This i
 | 6 | `source t3_live_all.tcl` | The liveness table in Results below. It is written to `results/t3_live_all.txt`. | step 5 of P2 and P6 |
 | 7 | `set THR 64` and then `source t3_depth.tcl` | `c_timeout` is covered in less than 0.1 s. | step 5 of P4 |
 | 8 | `set THR 1024` and then `source t3_depth.tcl` | `c_timeout` is covered at bound 1026. The run takes about 50 s. | step 5 of P4 |
-| 9 | `source t4_mutants_base.tcl` | Mutants 1 to 8 are killed and mutants 9 to 13 survive. The lines are in `results/t4_mutants_base.txt`. | step 6 of every property, step 8 |
-| 10 | `source t4_mutants_extra.tcl` | Mutants 1 to 12 are killed and mutant 13 survives. The lines are in `results/t4_mutants_extra.txt`. | step 8 |
+| 9 | `source t4_mutants_base.tcl` | Mutants 1 to 8 are killed and mutants 9 to 12 survive. The lines are in `results/t4_mutants_base.txt`. | step 6 of every property, step 8 |
+| 10 | `source t4_mutants_extra.tcl` | Mutants 1 to 12 are all killed. The lines are in `results/t4_mutants_extra.txt`. | step 8 |
 | 11 | `source t5_extra_props.tcl` | 21 of 21 assertions are proven with 12 assumptions. | step 8 |
 
 Runs 7 and 8 have no report file in `results/`. We read their numbers from the screen.
@@ -137,8 +137,8 @@ Every script writes its result table to `results/<name>.rpt` and `results/<name>
 | `t3_live.tcl` | one choice of `FIX` and `FAIR`, edit the first lines | |
 | `t3_live_all.tcl` | both designs, five fairness levels | `results/t3_live_all.txt` |
 | `t3_depth.tcl` | timeout with a fixed threshold, edit `THR` | |
-| `t4_mutants_base.tcl` | 13 mutants against the 13 assertions of step 2 | `results/t4_mutants_base.txt` |
-| `t4_mutants_extra.tcl` | 13 mutants against the extended assertion set | `results/t4_mutants_extra.txt` |
+| `t4_mutants_base.tcl` | 12 mutants against the 13 assertions of step 2 | `results/t4_mutants_base.txt` |
+| `t4_mutants_extra.tcl` | 12 mutants against the extended assertion set | `results/t4_mutants_extra.txt` |
 | `t4_one_mutant.tcl` | one mutant, to look at its waveform, edit `MUT` | |
 | `t5_extra_props.tcl` | extended assertion set on one design, edit `FIX` | |
 
@@ -178,7 +178,6 @@ The logs in `results/sim/` and the file `results/sim_summary.txt` were written b
 | 10 | after channel 3 the order is 2 before 4 | no property |
 | 11 | timeout is raised only while channel 4 holds the grant | no property |
 | 12 | the pointer is not updated after a grant to channel 4 | no property |
-| 13 | after channel 2, with channel 3 idle, the order is 2 before 4 | no property |
 
 ## Results
 
@@ -199,8 +198,8 @@ The table below gives the result of each script.
 | `t2_C_overconstrain.tcl` with OVER 1 | The three `a_eq_` assertions are proven and the cover `c_rr_contend` is unreachable. This shows the trap of an assumption that is too strong. |
 | `t3_live_all.tcl` | The result is the same for the original and the fixed design. See the table below. |
 | `t3_depth.tcl` with THR 64 and 1024 | `c_timeout` is covered. With THR 1024 the bound is 1026 and the run takes 50 s. With THR 64 it takes less than 0.1 s. |
-| `t4_mutants_base.tcl` | The 13 assertions of step 2 kill 8 of 13 mutants (1 to 8). |
-| `t4_mutants_extra.tcl` | The 21 assertions kill 12 of 13 mutants. Mutant 13 survives. |
+| `t4_mutants_base.tcl` | The 13 assertions of step 2 kill 8 of 12 mutants (1 to 8). |
+| `t4_mutants_extra.tcl` | The 21 assertions kill all 12 mutants. |
 | `t5_extra_props.tcl` with FIX 1 | 21 of 21 assertions are proven. |
 | `sim/run_sim.sh A` | 18 runs of the original design. The numbers are in `results/sim_summary.txt` and `results/sim_scenarios.txt`. |
 

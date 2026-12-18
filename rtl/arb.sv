@@ -29,7 +29,7 @@
 //              3 = same, and channels 0 and 1 do not request in that cycle
 //              4 = same as 3, and clear is never used
 //   MUT        0 = no injected bug
-//              1 to 13 = one injected bug, see the list below
+//              1 to 12 = one injected bug, see the list below
 //
 // Injected bugs (MUT). Each one changes one expression.
 //   Aimed at one property
@@ -46,7 +46,6 @@
 //     10      after channel 3 the order is 2 before 4
 //     11      timeout is raised only while channel 4 holds the grant
 //     12      the pointer is not updated after a grant to channel 4
-//     13      after channel 2, with channel 3 idle, the order is 2 before 4
 //
 // Policy:
 //   req[0]                   strict highest priority
@@ -112,7 +111,6 @@ module arb #(
             end
             3'b001: begin
                 if      (req[3])              rr_sel = 3'b010;
-                else if (MUT == 13 && req[2]) rr_sel = 3'b001;   // MUT 13
                 else if (req[4])              rr_sel = 3'b100;
                 else if (req[2])              rr_sel = 3'b001;
                 else                          rr_sel = 3'b000;

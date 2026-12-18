@@ -21,7 +21,7 @@ for each run.
   t3_live_fix<F>_fair<L>  t3_live_all.tcl         liveness, FIX <F> is 0 or 1, FAIR <L> is 0 to 4
   t3_live_all.txt         t3_live_all.tcl         one line for each FIX and FAIR
   t3_depth_thr64          t3_depth.tcl            original, threshold fixed at 64
-  t4_mutants_base_m<N>    t4_mutants_base.tcl     mutant <N> is 1 to 13, the 13 assertions of step 2
+  t4_mutants_base_m<N>    t4_mutants_base.tcl     mutant <N> is 1 to 12, the 13 assertions of step 2
   t4_mutants_base.txt     t4_mutants_base.tcl     one line for each mutant, KILLED or SURVIVED
   t4_mutants_extra_m<N>   t4_mutants_extra.tcl    mutant <N>, the extended assertion set
   t4_mutants_extra.txt    t4_mutants_extra.tcl    one line for each mutant, KILLED or SURVIVED

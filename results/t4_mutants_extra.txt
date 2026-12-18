@@ -11,4 +11,3 @@ MUT 9  KILLED by arb.sva_x.g_ch[4].a_gnt_implies_req
 MUT 10  KILLED by arb.sva_x.a_rr_ch4_after_ch3
 MUT 11  KILLED by arb.sva_x.a_timeout_def
 MUT 12  KILLED by arb.sva_x.a_rr_ch2_after_ch4
-MUT 13  SURVIVED

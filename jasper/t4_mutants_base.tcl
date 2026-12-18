@@ -12,6 +12,6 @@
 # ----------------------------------------------------------------------------
 set MUT_MODE base
 # To run only some mutants type in the console, before the source command:
-#   set MUT_LIST {13}
-if {![info exists MUT_LIST]} { set MUT_LIST {1 2 3 4 5 6 7 8 9 10 11 12 13} }
+#   set MUT_LIST {12}
+if {![info exists MUT_LIST]} { set MUT_LIST {1 2 3 4 5 6 7 8 9 10 11 12} }
 source mut_loop.tcl

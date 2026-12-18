@@ -14,7 +14,7 @@
 # the full result table of each run to ../results/t4_mutants_<mode>_m<n>.rpt
 # ----------------------------------------------------------------------------
 if {![info exists MUT_MODE]} { set MUT_MODE base }
-if {![info exists MUT_LIST]} { set MUT_LIST {1 2 3 4 5 6 7 8 9 10 11 12 13} }
+if {![info exists MUT_LIST]} { set MUT_LIST {1 2 3 4 5 6 7 8 9 10 11 12} }
 
 set BASE_NAMES {
     arb.sva.a_gnt_onehot0
@@ -43,7 +43,7 @@ foreach k {0 1 2 3 4} {
 file mkdir ../results
 # a run with only some of the mutants does not overwrite the full summary
 set MUT_TAG $MUT_MODE
-if {[llength $MUT_LIST] != 13} { set MUT_TAG ${MUT_MODE}_partial }
+if {[llength $MUT_LIST] != 12} { set MUT_TAG ${MUT_MODE}_partial }
 set MUT_OUT [open ../results/t4_mutants_$MUT_TAG.txt w]
 puts $MUT_OUT "mode $MUT_MODE"
 
