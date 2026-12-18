@@ -43,6 +43,8 @@ With all parameters at their default value the logic is the same as the earlier 
 
 <img src="docs/method_flow.png" alt="Verification flow" width="760">
 
+The flow is question-driven. We do not start from a list of assertions. Every step starts from one question, and the question picks the method and the properties that we write.
+
 Step 0 lists what is in the design and asks a fixed question for each item. The answers are the properties. Steps 1 to 4 ask whether the design is correct. Steps 5 to 8 ask whether the proof is good enough. Every property walks steps 1 to 7. Step 3 runs only after a failure. Step 4 runs only after an RTL change. Step 5 runs only when the property has a side that must happen in the end. Step 8 is done once for the whole set. The script names follow the steps.
 
 | Step | Question | Scripts |
