@@ -84,7 +84,6 @@ Every script writes its result table to `results/<name>.rpt` and `results/<name>
 | `t3_live.tcl` | one choice of `FIX` and `FAIR`, edit the first lines | |
 | `t3_live_all.tcl` | both designs, five fairness levels | `results/t3_live_all.txt` |
 | `t3_depth.tcl` | timeout with a fixed threshold, edit `THR` | |
-| `t3_depth.tcl` with THR 64 and 1024 | `c_timeout` is covered. With THR 1024 the bound is 1026 and the run takes 50 s. With THR 64 it takes less than 0.1 s. |
 | `t4_mutants_base.tcl` | 13 mutants against the 13 first assertions | `results/t4_mutants_base.txt` |
 | `t4_mutants_extra.tcl` | 13 mutants against the extended assertion set | `results/t4_mutants_extra.txt` |
 | `t4_mutants_ref.tcl` | 13 mutants against the reference model | `results/t4_mutants_ref.txt` |
@@ -146,6 +145,7 @@ The table below gives the result of each script.
 | `t2_B_orig_vs_fixed.tcl` | The two designs differ. `a_eq_gnt` fails at bound 3. `a_eq_timeout` and `a_eq_cntr` fail at bound 4. |
 | `t2_C_overconstrain.tcl` with OVER 1 | The three `a_eq_` assertions are proven and the cover `c_rr_contend` is unreachable. This shows the trap of an assumption that is too strong. |
 | `t3_live_all.tcl` | The result is the same for the original and the fixed design. See the table below. |
+| `t3_depth.tcl` with THR 64 and 1024 | `c_timeout` is covered. With THR 1024 the bound is 1026 and the run takes 50 s. With THR 64 it takes less than 0.1 s. |
 | `t4_mutants_base.tcl` | The first 13 assertions kill 8 of 13 mutants (1 to 8). |
 | `t4_mutants_extra.tcl` | The 21 assertions kill 12 of 13 mutants. Mutant 13 survives. |
 | `t4_mutants_ref.tcl` | The reference model kills 13 of 13 mutants. |
